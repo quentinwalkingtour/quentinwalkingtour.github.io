@@ -2278,3 +2278,392 @@ justify-content: baseline;
   filter: grayscale(0.6);
 }
 .is-unavailable:hover { transform: none !important; }
+
+
+/* ═══════════════════════════════════════════════════════════════
+   HOMEPAGE (Dec 2026 redesign): small-group tour first,
+   free tour right below (#free-tour, where the printed QR codes land).
+   Paid buttons are gold (.cta-gold), free buttons keep the blue-green.
+   ═══════════════════════════════════════════════════════════════ */
+
+.cta-button.cta-gold {
+  background-image: linear-gradient(45deg, var(--or), var(--orange));
+  color: var(--bleu-fonce);
+  animation-name: cta-pulse-food;
+}
+
+.tour-text .cta-button,
+.section-cta .cta-button,
+.reassure-wrap .cta-button {
+  max-width: 26rem;
+}
+
+.tour-text > .cta-button {
+  margin: 1.4rem 0 0;
+}
+
+.tour-text h2 {
+  margin-bottom: 0.8rem;
+}
+
+/* little line of reassurance right under every booking button */
+.tour-text p.reassure,
+p.reassure {
+  margin: 0.65rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  opacity: 0.85;
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: 1.1rem;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+[data-price] s {
+  opacity: 0.6;
+  font-weight: 500;
+}
+
+/* one line of facts: duration · group size · price · rating */
+.fact-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin: 0 0 1.1rem;
+  padding: 0;
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.fact-line li {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+/* ── 1. Hero ── */
+.main.hero {
+  background: var(--bleu-fonce);
+  color: var(--blanc) !important;
+}
+
+.eyebrow {
+  margin: 0 0 0.6rem !important;
+  font-size: 0.78rem !important;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--or);
+}
+
+.hero .tour-text h1 {
+  margin: 0 0 0.8rem;
+  font-size: clamp(2rem, 4vw, 3rem) !important;
+  line-height: 1.08;
+  color: white;
+  text-wrap: balance;
+}
+
+.hero .tour-text p.hero-sub {
+  font-size: 1.08rem;
+  opacity: 0.92;
+}
+
+.hero .tour-photo img {
+  aspect-ratio: 1 / 1;
+  object-position: center;
+}
+
+@media (max-width: 980px) {
+  .hero .tour-photo img {
+    aspect-ratio: 16 / 10;
+    object-position: center 35%;
+  }
+}
+
+@media (max-width: 736px) {
+  .main.hero > .inner {
+    padding-block: 1rem 2rem;
+    gap: 1.1rem;
+  }
+  .hero .tour-text h1 { font-size: 1.9rem !important; }
+  .hero .tour-text p.hero-sub { font-size: 1rem; margin-bottom: 0.9rem; }
+  .fact-line { font-size: 0.92rem; gap: 0.3rem 0.85rem; }
+}
+
+/* ── 2. Free tour ── */
+#free-tour { scroll-margin-top: 0.5rem; }
+
+#free-tour .tour-photo img { object-position: center 75%; }
+
+/* phone: visitors from the posters land here, so the booking button comes
+   before the photo */
+@media (max-width: 980px) {
+  #free-tour .tour-photo { order: 2; }
+}
+
+#free-tour .format-badge { display: inline-block; margin-bottom: 0.8rem; }
+
+.bridge {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.8rem;
+  padding: 1rem 1.1rem;
+  border-radius: 0.9rem;
+  background: var(--bleu-fonce);
+  color: var(--blanc);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(var(--bleu-fonce-rgb), 0.25);
+  transition: transform 0.2s ease;
+}
+
+.bridge:hover { transform: translateY(-2px); }
+
+.bridge b { color: var(--or); }
+
+.bridge-price {
+  flex-shrink: 0;
+  font-weight: 800;
+  color: var(--or);
+  white-space: nowrap;
+}
+
+/* ── 4. Route ── */
+.route-wrap { width: 100%; }
+
+.route-wrap h2 { margin: 0 0 0.8rem; text-wrap: balance; }
+
+.route-intro {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  max-width: 62ch;
+  margin: 0 0 1rem;
+}
+
+.photo-strip {
+  display: flex;
+  gap: 0.9rem;
+  margin: 1.6rem 0 1.8rem;
+  padding: 0.25rem 0 0.9rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.photo-strip figure {
+  flex: 0 0 13.5rem;
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.photo-strip img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 1rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.photo-strip figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+@media (min-width: 981px) {
+  .photo-strip {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    overflow: visible;
+  }
+}
+
+.route-list {
+  counter-reset: stop;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem 2.5rem;
+  margin: 0 0 1.6rem;
+  padding: 0;
+}
+
+.route-list li {
+  counter-increment: stop;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.route-list li::before {
+  content: counter(stop);
+  flex: 0 0 1.8rem;
+  height: 1.8rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--bleu-fonce);
+  color: var(--blanc);
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 736px) {
+  .route-list { grid-template-columns: minmax(0, 1fr); }
+  .photo-strip figure { flex-basis: 70%; }
+}
+
+.section-cta { margin-top: 1.6rem; text-align: center; }
+
+/* ── 5 & 8. Reviews ── */
+.reviews-block { padding: 3.5rem 0 3rem; }
+
+.reviews-head {
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.reviews-block .reviews-head h2 { margin: 0 0 1.8rem; }
+
+.reviews-block .platform-rates-row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.reviews-block .platform-rate-card {
+  min-width: 15rem;
+  font-weight: 600;
+}
+
+.reviews-block .platform-rate-card strong { margin-left: auto; }
+
+.platform-count { color: rgb(221, 221, 221); }
+
+.reviews-block .platform-logo {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+.reviews-block .reviews-section { margin: 0 auto; max-width: 80rem; }
+
+.reviewer-guide {
+  font-size: 0.8rem;
+  color: #009758;
+  font-weight: 600;
+}
+
+.group-photo {
+  max-width: 30rem;
+  margin: 1rem auto 0;
+  padding: 0 1.5rem;
+  color: white;
+  text-align: center;
+}
+
+.group-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.group-photo figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.reviews-block .section-cta {
+  margin-top: 2rem;
+  padding: 0 1.5rem;
+}
+
+@media (max-width: 736px) {
+  .reviews-block { padding: 2.5rem 0 2.5rem !important; }
+  .reviews-block .reviews-head h2 { margin: 0 0 1.4rem !important; }
+  .reviews-block .reviews-section { padding: 1.5rem 1rem !important; margin: 0; }
+  .reviews-block .platform-rate-card { min-width: 0; width: 100%; }
+}
+
+/* ── 7. Good to know ── */
+.reassure-wrap { width: 100%; text-align: center; }
+
+.reassure-wrap h2 { margin: 0 0 1.4rem; }
+
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1.8rem;
+  padding: 0;
+  text-align: left;
+}
+
+.check-grid li {
+  padding: 0.9rem 1rem;
+  border-radius: 0.8rem;
+  background: rgba(253, 240, 213, 0.08);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* ── 9. FAQ ── */
+.faq-wrap { width: 100%; max-width: 48rem; margin: 0 auto; }
+
+.faq-wrap h2 { margin: 0 0 1.2rem; }
+
+.faq-wrap details {
+  border-bottom: 1px solid rgba(var(--bleu-fonce-rgb), 0.15);
+}
+
+.faq-wrap summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-wrap summary::-webkit-details-marker { display: none; }
+
+.faq-wrap summary::after {
+  content: "+";
+  flex-shrink: 0;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--rouge-clair);
+}
+
+.faq-wrap details[open] summary::after { content: "–"; }
+
+.faq-wrap details p {
+  margin: 0 0 1.1rem;
+  line-height: 1.6;
+  max-width: 62ch;
+}
+
+/* ── 10. Last call ── */
+#last-call .tour-text h2 { color: var(--blanc); }
