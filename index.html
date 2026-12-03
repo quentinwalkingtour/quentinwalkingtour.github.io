@@ -118,7 +118,11 @@
                 "addressCountry": "FR"
               }
             }
-          },
+          }
+        ]
+      }
+    </script>
+    <!-- Food tour JSON-LD, removed while the tour is not bookable. Add back into the @graph above to restore:
           {
             "@type": "TouristTrip",
             "@id": "https://timemachinetours.fr/#food-tour",
@@ -151,9 +155,7 @@
               }
             }
           }
-        ]
-      }
-    </script>
+    -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -458,7 +460,8 @@
       </div>
     </section>
 
-    <!-- Food tour section -->
+    <template data-disabled="food-tour"><!-- Food tour temporarily hidden (not bookable yet). To restore: remove this <template> wrapper. -->
+<!-- Food tour section -->
     <section class="main food-tour tour-section" id="food-tour">
       <div class="inner">
 
@@ -518,6 +521,7 @@
 
       </div>
     </section>
+</template>
 
     <!-- Tour chooser: opened by the sticky "Book a tour" button -->
     <section
@@ -632,7 +636,8 @@
               </div>
             </a>
           </li>
-          <!-- Food tour -->
+          <template data-disabled="food-tour"><!-- Food tour temporarily hidden (not bookable yet). To restore: remove this <template> wrapper. -->
+<!-- Food tour -->
           <li>
             <a
               class="tour-option is-unavailable"
@@ -655,6 +660,7 @@
               </div>
             </a>
           </li>
+</template>
         </ul>
 
         <h4>Any question? Just ask!</h4>
