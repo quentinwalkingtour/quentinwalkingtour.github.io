@@ -19,16 +19,20 @@ Each redirect page:
 
 index.html then forwards ref + utm_* to every JustGuide booking link.
 
-Change `destination` to retarget a printed code (e.g. "/book/paris-time-machine")
-and re-run this script: the QR code itself never changes.
+Change `destination` to retarget a printed code (e.g. "/book/paris-time-machine"
+or "/#free-tour") and re-run this script: the QR code itself never changes.
+A "#section" anchor in `destination` is kept at the end of the URL, after the
+tracking parameters, so the visitor lands on that section.
 
 Usage:
     pip install qrcode pillow
-    python generate_qr_codes.py
+    python generate_qr_codes.py            # redirect pages + QR images
+    python generate_qr_codes.py --no-qr    # redirect pages only (no qrcode needed)
 """
 
 import json
 import re
+import sys
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -128,16 +132,17 @@ def main():
         folder = Path(t['folder'])
         (folder / 'qr').mkdir(parents=True, exist_ok=True)
 
-        dest = e.get('destination', '/')
+        dest, hash_, fragment = e.get('destination', '/').partition('#')
         sep = '&' if '?' in dest else '?'
         url = dest + sep + urlencode({
             'utm_source': t['utm_source'], 'utm_medium': t['utm_medium'],
             'utm_campaign': cid, 'ref': cid,
-        })
+        }) + hash_ + fragment
         html = TEMPLATE.format(id=cid, type=e['type'], url=url,
                                label_js=json.dumps(e.get('label', '')))
         (folder / f'{cid}.html').write_text(html, encoding='utf-8')
-        make_qr(f'{SITE}/{t["folder"]}/{cid}', folder / 'qr' / f'{cid.upper()}.png')
+        if '--no-qr' not in sys.argv:
+            make_qr(f'{SITE}/{t["folder"]}/{cid}', folder / 'qr' / f'{cid.upper()}.png')
         print(f'  [ok] {folder}/{cid}.html  ->  {url}')
 
     print('Done.')

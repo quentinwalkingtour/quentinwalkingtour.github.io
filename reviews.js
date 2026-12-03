@@ -28,21 +28,50 @@ const platformLogos = {
   "Google":       "assets/images/icons/google.png",
 };
 
-// Ordered: most compelling/detailed reviews first for maximum impact
+// Ordered: most compelling/detailed reviews first for maximum impact.
+// group: 1 or 2 puts the review in the matching block of the homepage
+// (<div class="reviews-section" data-reviews="1">); reviews without a
+// group only appear where every review is listed (others/reviews.html).
+// guide: shown under the name when the platform says who led the tour.
 const staticReviews = [
   {
-    name: "Alison", country: "United Kingdom", rating: 5,
+    name: "Peter T.", country: "", rating: 5, group: 1, guide: "Scott",
+    text: "This was an exceptionally good tour. Scott knows his history and tells it in a compelling way. We were lucky to have a small group on a cold day, so it was easy to ask questions, chat and get to know everyone as we learned about the fascinating stories of the Marais.",
+    source: "GuruWalk"
+  },
+  {
+    name: "Christoph", country: "Germany", rating: 5, group: 1,
+    text: "To sum up: splendid & highly professional. I have some experience with London Walks, and this is a benchmark under which most crawl, and only a few manage to elegantly jump over.",
+    source: "Google"
+  },
+  {
+    name: "Edward L.", country: "", rating: 5, group: 1, guide: "Quentin",
+    text: "Really funny and engaging with everyone in the tour group. The pictures he had to show us of historical events really helped show the importance of the building and areas of the city we visited.",
+    source: "Google"
+  },
+  {
+    name: "Sandi", country: "United States", rating: 5, group: 2, guide: "Christina",
+    text: "We have been on about seven free walking tours all over Europe and in Australia and New Zealand. They've all been good, but I have to say I think Christina might be the best. Do the tour. You won't regret it.",
+    source: "GuruWalk"
+  },
+  {
+    name: "Mike", country: "", rating: 5, group: 2, guide: "Scott",
+    text: "Friendly, knowledgeable, engaging - everything you could want from a walking tour in Le Marais.",
+    source: "GuruWalk"
+  },
+  {
+    name: "Alison", country: "United Kingdom", rating: 5, group: 1, guide: "Quentin",
     text: "Really fantastic! I've been fortunate to travel around the world and do many guided walking tours and I have to say Quentin is probably the best I've experienced. His knowledge, passion and sense of humour shine through.",
     source: "GetYourGuide"
   },
   {
-    name: "Jason", country: "Canada", rating: 5,
+    name: "Jason", country: "Canada", rating: 5, group: 2, guide: "Quentin",
     text: "Quentin is a master of his craft. We were engaged and enthralled from beginning to end! Our finest walking tour experience to date.",
     source: "GuruWalk"
   },
   {
-    name: "Sarah", country: "Canada", rating: 5,
-    text: "We joined Quentin's tour with our two kids and were worried they might get bored, but they loved it. Quentin kept everyone engaged with stories and humor. One of the highlights of our whole trip!",
+    name: "Sarah", country: "Canada", rating: 5, group: 2,
+    text: "We joined Christina's tour with our two kids and were worried they might get bored, but they loved it. Christina kept everyone engaged with stories and humor. One of the highlights of our whole trip!",
     source: "Google"
   },
   {
@@ -97,38 +126,42 @@ const staticReviews = [
   },
 ];
 
+function reviewCard(review) {
+  const isoCode = countryIso[review.country];
+  const flagHtml = isoCode
+    ? `<span class="fi fi-${isoCode} review-flag"></span>`
+    : `<span class="review-flag review-flag--fallback">🌍</span>`;
+  const logo = platformLogos[review.source];
+  const sub = review.guide
+    ? `<div class="reviewer-guide">${review.country ? review.country + " · " : ""}Guided by ${review.guide}</div>`
+    : `<div class="reviewer-country">${review.country}</div>`;
+
+  const card = document.createElement("div");
+  card.className = "review-card";
+  card.innerHTML = `
+    <div class="review-card-header">
+      ${flagHtml}
+      <div>
+        <div class="reviewer">${review.name}</div>
+        ${sub}
+      </div>
+    </div>
+    <div class="stars">${"⭐".repeat(review.rating)}</div>
+    <div class="content">"${review.text}"</div>
+    <div class="platform-info">
+      ${logo ? `<img src="${logo}" alt="${review.source}" class="platform-logo">` : ""}
+      <span>${review.source}</span>
+    </div>
+  `;
+  return card;
+}
+
 function displayReviews(reviews) {
-  const container = document.querySelector(".reviews-section");
-  if (!container) return;
-
-  container.innerHTML = "";
-
-  reviews.forEach((review) => {
-    const isoCode = countryIso[review.country];
-    const flagHtml = isoCode
-      ? `<span class="fi fi-${isoCode} review-flag"></span>`
-      : `<span class="review-flag review-flag--fallback">🌍</span>`;
-
-    const logo = platformLogos[review.source];
-
-    const card = document.createElement("div");
-    card.className = "review-card";
-    card.innerHTML = `
-      <div class="review-card-header">
-        ${flagHtml}
-        <div>
-          <div class="reviewer">${review.name}</div>
-          <div class="reviewer-country">${review.country}</div>
-        </div>
-      </div>
-      <div class="stars">${"⭐".repeat(review.rating)}</div>
-      <div class="content">"${review.text}"</div>
-      <div class="platform-info">
-        ${logo ? `<img src="${logo}" alt="${review.source}" class="platform-logo">` : ""}
-        <span>${review.source}</span>
-      </div>
-    `;
-    container.appendChild(card);
+  document.querySelectorAll(".reviews-section").forEach((container) => {
+    const group = container.dataset.reviews;
+    const list = group ? reviews.filter((r) => String(r.group) === group) : reviews;
+    container.innerHTML = "";
+    list.forEach((review) => container.appendChild(reviewCard(review)));
   });
 }
 
