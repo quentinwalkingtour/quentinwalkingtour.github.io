@@ -71,7 +71,7 @@ const staticReviews = [
   },
   {
     name: "Sarah", country: "Canada", rating: 5, group: 2,
-    text: "We joined Quentin's tour with our two kids and were worried they might get bored, but they loved it. Quentin kept everyone engaged with stories and humor. One of the highlights of our whole trip!",
+    text: "We joined Christina's tour with our two kids and were worried they might get bored, but they loved it. Christina kept everyone engaged with stories and humor. One of the highlights of our whole trip!",
     source: "Google"
   },
   {

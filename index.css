@@ -2346,11 +2346,13 @@ p.reassure {
   align-items: center;
 }
 
-/* ── 1. Hero ── */
+/* ── 1. Hero (beige, right under the dark intro) ── */
 .main.hero {
-  background: var(--bleu-fonce);
-  color: var(--blanc) !important;
+  background: var(--blanc);
+  color: var(--bleu-fonce) !important;
 }
+
+.hero .eyebrow { color: var(--rouge-clair); }
 
 .eyebrow {
   margin: 0 0 0.6rem !important;
@@ -2365,7 +2367,7 @@ p.reassure {
   margin: 0 0 0.8rem;
   font-size: clamp(2rem, 4vw, 3rem) !important;
   line-height: 1.08;
-  color: white;
+  color: var(--bleu-fonce);
   text-wrap: balance;
 }
 
@@ -2628,12 +2630,6 @@ p.reassure {
 #last-call .tour-text h2 { color: var(--blanc); }
 
 /* ── v2 (Dec 2026): hero team line, comparison, stories ── */
-.hero .tour-text p.hero-team {
-  font-size: 1rem;
-  line-height: 1.55;
-  margin: 0 0 0.9rem;
-}
-
 .compare {
   margin: 1.2rem 0 1.6rem;
   border-radius: 1rem;
@@ -2710,4 +2706,33 @@ p.reassure {
   .story { grid-template-columns: minmax(0, 1fr); }
   .story img { aspect-ratio: 16 / 10; }
   .compare-row > span { padding: 0.55rem 0.6rem; font-size: 0.88rem; }
+}
+
+/* ── Colour rhythm (Dec 2026): never two beige sections in a row ──
+   intro dark · hero beige · free dark · marquee red · why-small sky ·
+   open book beige · stories dark · route beige · reviews green ·
+   after the tour beige · good to know dark · reviews green · FAQ beige ·
+   last call red · blog sky · contact beige */
+.main.theme-ciel {
+  background: var(--bleu-clair);
+  color: var(--bleu-fonce) !important;
+}
+
+.theme-ciel .compare { background: rgba(255, 255, 255, 0.2); }
+.theme-ciel .compare-row > span { border-top-color: rgba(0, 48, 73, 0.15); }
+.theme-ciel .compare .us { background: rgba(255, 255, 255, 0.3); }
+.theme-ciel .compare .them { opacity: 0.85; }
+
+#free-tour .bridge {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 209, 102, 0.55);
+  box-shadow: none;
+}
+
+.theme-bleu .story-text p.story-joke { border-left-color: var(--or); }
+.theme-bleu .story img { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+
+@media (max-width: 520px) {
+  .story img { aspect-ratio: 2 / 1; }
+  .check-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
