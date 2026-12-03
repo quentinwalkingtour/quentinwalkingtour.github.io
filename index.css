@@ -2437,55 +2437,40 @@ p.reassure {
 }
 
 /* ── 4. Route ── */
-.route-wrap { width: 100%; }
+.route-wrap, .stories-wrap { width: 100%; }
 
-.route-wrap h2 { margin: 0 0 0.8rem; text-wrap: balance; }
+.route-wrap h2, .stories-wrap h2 { margin: 0 0 0.8rem; text-wrap: balance; }
 
-.route-intro {
+.section-intro {
   font-size: 1.05rem;
   line-height: 1.6;
   max-width: 62ch;
   margin: 0 0 1rem;
 }
 
-.photo-strip {
-  display: flex;
+.route-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.9rem;
-  margin: 1.6rem 0 1.8rem;
-  padding: 0.25rem 0 0.9rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
+  margin: 1.4rem 0 1.8rem;
 }
 
-.photo-strip figure {
-  flex: 0 0 13.5rem;
-  margin: 0;
-  scroll-snap-align: start;
-}
+.route-photos figure { margin: 0; }
 
-.photo-strip img {
+.route-photos img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
   border-radius: 1rem;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
 }
 
-.photo-strip figcaption {
+.route-photos figcaption {
   margin-top: 0.5rem;
   font-size: 0.88rem;
   font-weight: 700;
-}
-
-@media (min-width: 981px) {
-  .photo-strip {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    overflow: visible;
-  }
 }
 
 .route-list {
@@ -2521,7 +2506,6 @@ p.reassure {
 
 @media (max-width: 736px) {
   .route-list { grid-template-columns: minmax(0, 1fr); }
-  .photo-strip figure { flex-basis: 70%; }
 }
 
 .section-cta { margin-top: 1.6rem; text-align: center; }
@@ -2565,31 +2549,6 @@ p.reassure {
 .reviewer-guide {
   font-size: 0.8rem;
   color: #009758;
-  font-weight: 600;
-}
-
-.group-photo {
-  max-width: 30rem;
-  margin: 1rem auto 0;
-  padding: 0 1.5rem;
-  color: white;
-  text-align: center;
-}
-
-.group-photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: center 30%;
-  border-radius: 1rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-}
-
-.group-photo figcaption {
-  margin-top: 0.6rem;
-  font-size: 0.88rem;
   font-weight: 600;
 }
 
@@ -2667,3 +2626,88 @@ p.reassure {
 
 /* ── 10. Last call ── */
 #last-call .tour-text h2 { color: var(--blanc); }
+
+/* ── v2 (Dec 2026): hero team line, comparison, stories ── */
+.hero .tour-text p.hero-team {
+  font-size: 1rem;
+  line-height: 1.55;
+  margin: 0 0 0.9rem;
+}
+
+.compare {
+  margin: 1.2rem 0 1.6rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.compare-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+}
+
+.compare-row > span {
+  padding: 0.65rem 0.9rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.compare-head > span {
+  border-top: 0;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.78rem;
+}
+
+.compare .them { opacity: 0.75; }
+.compare .us { font-weight: 600; background: rgba(255, 255, 255, 0.08); }
+
+.stories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem 2rem;
+  margin: 1.6rem 0 0.5rem;
+}
+
+.story {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: start;
+}
+
+.story img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 1rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.story h3 { margin: 0 0 0.4rem; font-size: 1.15rem; line-height: 1.3; }
+
+.story-text p {
+  margin: 0 0 0.5rem;
+  font-size: 0.97rem;
+  line-height: 1.55;
+}
+
+.story-text p.story-joke {
+  font-style: italic;
+  padding-left: 0.7rem;
+  border-left: 3px solid var(--rouge-clair, #e4572e);
+}
+
+@media (max-width: 980px) {
+  .stories { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .story { grid-template-columns: minmax(0, 1fr); }
+  .story img { aspect-ratio: 16 / 10; }
+  .compare-row > span { padding: 0.55rem 0.6rem; font-size: 0.88rem; }
+}
