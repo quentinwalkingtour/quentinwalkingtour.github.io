@@ -10,6 +10,8 @@ Supported types (folder = first letter of the id):
   poster   h/      hostel      poster       H01 → /h/h01  (hostel posters)
   flyer    f/      handout     flyer        F01 → /f/f01
   card     c/      handout     card         C01 → /c/c01  (business cards)
+  reco     r/      tour        qrcode       R01 → /r/r01  (end of tour → recommendations,
+                                                           e.g. French tours: /fr/recommandations.html?type=…)
 
 Each redirect page:
   - pushes a 'qr_scan' event to GTM's dataLayer (qr_id, qr_type, label)
@@ -43,6 +45,7 @@ TYPES = {
     'poster': {'folder': 'h', 'utm_source': 'hostel',  'utm_medium': 'poster'},
     'flyer':  {'folder': 'f', 'utm_source': 'handout', 'utm_medium': 'flyer'},
     'card':   {'folder': 'c', 'utm_source': 'handout', 'utm_medium': 'card'},
+    'reco':   {'folder': 'r', 'utm_source': 'tour',    'utm_medium': 'qrcode'},
 }
 
 TEMPLATE = """\

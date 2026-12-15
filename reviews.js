@@ -20,13 +20,28 @@ const countryIso = {
   "Vietnam": "vn",
 };
 
+// Absolute paths: this file is also used by fr/index.html
 const platformLogos = {
-  "GuruWalk":     "assets/images/icons/guruwalk.png",
-  "GetYourGuide": "assets/images/icons/getyourguide.png",
-  "Tripadvisor":  "assets/images/icons/tripadvisor.png",
-  "Freetours":    "assets/images/icons/freetours.png",
-  "Google":       "assets/images/icons/google.png",
+  "GuruWalk":     "/assets/images/icons/guruwalk.png",
+  "GetYourGuide": "/assets/images/icons/getyourguide.png",
+  "Tripadvisor":  "/assets/images/icons/tripadvisor.png",
+  "Freetours":    "/assets/images/icons/freetours.png",
+  "Google":       "/assets/images/icons/google.png",
 };
+
+// French pages: "Guidé par" and country names in French. The reviews
+// themselves stay as written by the travelers.
+const REVIEWS_LANG = (document.documentElement.lang || "en").slice(0, 2);
+const GUIDED_BY = REVIEWS_LANG === "fr" ? "Guidé par" : "Guided by";
+let countryNames = null;
+try {
+  if (REVIEWS_LANG !== "en") countryNames = new Intl.DisplayNames([REVIEWS_LANG], { type: "region" });
+} catch (e) {}
+function countryLabel(country) {
+  const iso = countryIso[country];
+  if (!country || !iso || !countryNames) return country;
+  try { return countryNames.of(iso.toUpperCase()) || country; } catch (e) { return country; }
+}
 
 // Ordered: most compelling/detailed reviews first for maximum impact.
 // group: 1 or 2 puts the review in the matching block of the homepage
@@ -132,9 +147,10 @@ function reviewCard(review) {
     ? `<span class="fi fi-${isoCode} review-flag"></span>`
     : `<span class="review-flag review-flag--fallback">🌍</span>`;
   const logo = platformLogos[review.source];
+  const country = countryLabel(review.country);
   const sub = review.guide
-    ? `<div class="reviewer-guide">${review.country ? review.country + " · " : ""}Guided by ${review.guide}</div>`
-    : `<div class="reviewer-country">${review.country}</div>`;
+    ? `<div class="reviewer-guide">${country ? country + " · " : ""}${GUIDED_BY} ${review.guide}</div>`
+    : `<div class="reviewer-country">${country}</div>`;
 
   const card = document.createElement("div");
   card.className = "review-card";

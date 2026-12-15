@@ -2,29 +2,38 @@
   {
     "emoji": "🥐",
     "title": "Food Tour by the Eiffel Tower",
+    "title_fr": "Food tour près de la tour Eiffel",
     "description": "Full meal, wine & pastries · 3h",
+    "description_fr": "Un vrai repas, du vin et des pâtisseries · 3 h",
     "affiliateUrl": "https://app.justguide.app/book/quentin-walking-tour/iconic-food-tour-by-the-eiffel-tower-full-meal-wine-pastries",
     "platform": "justguide",
     "badge": "-30%",
+    "badge_fr": "-30 %",
     "featured": true,
     "blogUrl": null,
-    "active": true,
+    "active": false,
     "price": "€89",
+    "price_fr": "89 €",
     "priceWas": "€130",
+    "priceWas_fr": "130 €",
     "images": [
       "assets/images/food-tour/eiffel.jpg",
       "assets/images/food-tour/snails.jpg",
       "assets/images/food-tour/oysters.jpg"
     ],
     "ctaLabel": "Book",
+    "ctaLabel_fr": "Réserver",
     "unavailable": true
   },
   {
     "emoji": "⚰️",
     "title": "Père Lachaise Cemetery",
+    "title_fr": "Cimetière du Père-Lachaise",
     "description": "Iconic grave sites and stories",
+    "description_fr": "Des tombes célèbres et plein d'histoires",
     "affiliateUrl": "https://www.guruwalk.com/walks/68783-scandals-intrigues-history-tales-at-pere-lachaise-cemetery-tour-paris?ref=ehqvdsdauxwqgpt77wo0&ref_campaign=after_tour_recommendation_pere_lachaise",
     "badge": "Free Walking tour",
+    "badge_fr": "Free tour",
     "blogUrl": null,
     "active": false,
     "platform": "guruwalk"
@@ -32,9 +41,12 @@
   {
     "emoji": "🌳",
     "title": "Parks Walking Tour",
+    "title_fr": "Balade dans les parcs",
     "description": "Tour of the parks of Paris with Scott",
+    "description_fr": "Les parcs de Paris avec Scott",
     "affiliateUrl": "https://www.guruwalk.com/walks/69168-paris-parks-walking-tour",
     "badge": "Free Walking tour",
+    "badge_fr": "Free tour",
     "blogUrl": null,
     "active": false,
     "platform": "guruwalk"
@@ -42,9 +54,12 @@
   {
     "emoji": "🏰",
     "title": "Day Trip to Versailles",
+    "title_fr": "Journée à Versailles",
     "description": "The Iconic Palace of Louis XIV",
+    "description_fr": "Le célèbre château de Louis XIV",
     "affiliateUrl": "/go/versailles",
     "badge": "Day trip",
+    "badge_fr": "Excursion",
     "blogUrl": "/blog/versailles-day-trip-from-paris.html",
     "active": false
   }

@@ -207,9 +207,9 @@ GA4 → **Admin** → **Events** → find `cta_click` in the list (appears after
 
 ---
 
-## Printed QR codes — posters `/h/h01`, flyers `/f/f01`, business cards `/c/c01`
+## Printed QR codes — posters `/h/h01`, flyers `/f/f01`, business cards `/c/c01`, end-of-tour `/r/r01`
 
-- Config: `qr-codes.json` (id, `type` = poster | flyer | card, optional `label`, `destination`, active). Run `python generate_qr_codes.py` (needs `pip install qrcode pillow`) to regenerate `{h,f,c}/*.html` and `{h,f,c}/qr/*.png|svg`.
+- Config: `qr-codes.json` (id, `type` = poster | flyer | card | reco, optional `label`, `destination`, active). Run `python generate_qr_codes.py` (needs `pip install qrcode pillow`) to regenerate `{h,f,c,r}/*.html` and `{h,f,c,r}/qr/*.png|svg`.
 - Mapping ID → hostel / batch: Google Sheet "Affiches auberges — suivi QR codes".
 
 | Type | ID | QR target | utm_source | utm_medium |
@@ -217,6 +217,9 @@ GA4 → **Admin** → **Events** → find `cta_click` in the list (appears after
 | Hostel poster | h01… | `/h/h01` | hostel | poster |
 | Flyer | f01… | `/f/f01` | handout | flyer |
 | Business card | c01… | `/c/c01` | handout | card |
+| End of tour → recommendations | r01… | `/r/r01` | tour | qrcode |
+
+- `r01`–`r04` (Dec 2026) open the French recommendations page `/fr/recommandations.html?type=…&guide=…&src=qrcode`: r01 free tour · Quentin, r02 small group · Quentin, r03 free tour · no guide, r04 small group · no guide.
 
 - Flow: QR → `/f/f01` → pushes `qr_scan` (qr_id, qr_type, label) → redirects to `destination?utm_source=…&utm_medium=…&utm_campaign=f01&ref=f01`.
 - GA4 reads the UTMs natively (Traffic acquisition → Session campaign = f01, or Session medium = flyer to compare supports). This is the reliable count; `qr_scan` may be lost because the redirect is instant.
@@ -224,3 +227,14 @@ GA4 → **Admin** → **Events** → find `cta_click` in the list (appears after
 - **JustGuide (to do later):** read `ref` / `utm_*` on the booking page and save them with the booking → real bookings per poster / flyer / card.
 - To retarget a printed code, change its `destination` (e.g. `/book/paris-time-machine`) and regenerate — the QR stays the same.
 - New code: add an entry to `qr-codes.json` (e.g. `{"id": "f02", "type": "flyer", ...}`) and regenerate.
+
+---
+
+## Language (English / French), Dec 2026
+
+- French pages live in `/fr/` (`/fr/`, `/fr/recommandations.html`), linked to their English twin with `<link rel="alternate" hreflang>`.
+- Every `cta_click` now carries `page_lang` (`en` | `fr`).
+- `assets/js/lang.js` pushes:
+  - `lang_banner` with `action` = `shown` | `dismiss`, `lang_to`: the "This page exists in French / English" banner shown on a first visit when the browser language differs from the page.
+  - `lang_switch` with `lang_from`, `lang_to`, `via` = `switch` (EN | FR button) | `banner`.
+- In GTM, add `page_lang`, `lang_to`, `via` as Data Layer Variables to read them in GA4.

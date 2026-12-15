@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<!-- Version française de recommendation.html. Le code et les données sont
+     partagés : assets/js/recommendation.js et data/*.json (champs *_fr). -->
+
+<head>
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-5B56HBZC');</script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Source tracking — captures ?src=flyer or ?src=qrcode -->
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const source = params.get('src') || 'direct';
+    sessionStorage.setItem('tour_source', source);
+  </script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="/">
+
+  <title>Nos recommandations à Paris | Paris Time Machine</title>
+  <meta name="description" content="Les bonnes adresses de votre guide à Paris : restos, bars, musées, marchés, sorties, excursions et conseils pour se déplacer.">
+  <meta name="author" content="Quentin">
+  <!-- QR-code links add ?type=…&guide=…; they are all this one page for Google -->
+  <link rel="canonical" href="https://timemachinetours.fr/fr/recommandations.html">
+  <link rel="alternate" hreflang="en" href="https://timemachinetours.fr/recommendation.html">
+  <link rel="alternate" hreflang="fr" href="https://timemachinetours.fr/fr/recommandations.html">
+  <link rel="alternate" hreflang="x-default" href="https://timemachinetours.fr/recommendation.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/assets/favicon/site.webmanifest">
+  <link rel="shortcut icon" href="/assets/favicon/favicon.ico">
+  <meta name="theme-color" content="#fdf0d5">
+
+  <!-- Styles and script shared with recommendation.html -->
+  <link rel="stylesheet" href="/assets/css/recommendation.css">
+  <link rel="stylesheet" href="/assets/css/lang.css">
+  <script src="/assets/js/lang.js" defer></script>
+
+</head>
+
+<body>
+
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5B56HBZC"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <!-- Language switch (assets/css/lang.css, assets/js/lang.js) -->
+  <nav class="lang-switch" aria-label="Langue">
+      <a href="/recommendation.html" hreflang="en" lang="en">EN</a>
+      <a href="/fr/recommandations.html" hreflang="fr" lang="fr" aria-current="page">FR</a>
+    </nav>
+
+  <nav class="rec-nav" id="rec-nav">
+    <a class="rec-nav-link" href="/fr/">← Retour au site</a>
+    <a class="rec-nav-link" href="/blog/">Nos articles →</a>
+  </nav>
+
+  <div class="page">
+
+    <!-- ══════════════════════════════════════
+         1. HEADER
+    ══════════════════════════════════════ -->
+    <header class="rec-header">
+      <img
+        id="guide-avatar"
+        class="rec-avatar"
+        src="/assets/images/Logo_Noir_wb.png"
+        alt="Votre guide à Paris">
+      <h1 id="thank-you-message"><span style="color:var(--rouge-clair)">Merci beaucoup</span> d'avoir participé à ma visite ! 😃</h1>
+      <p>Voici nos bons plans pour profiter de Paris.<br>Une question ? Écrivez-nous sur Instagram <a class="contact-chip contact-chip--insta" href="https://www.instagram.com/timemachine.tours/" target="_blank" rel="noopener" onclick="trackCta({category:'contact', platform:'instagram', label:'Instagram (header)'})"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/></svg>timemachine.tours</a></p>
+    </header>
+
+    <!-- ══════════════════════════════════════
+         2. REVIEW — most important section
+    ══════════════════════════════════════ -->
+    <div class="review-card" id="section-review">
+      <p class="review-headline">Si la visite vous a plu, un <span class="review-highlight">avis 5★</span> nous aide énormément ❤️</p>
+      <p class="review-subtext">Ça nous aide à rester visibles et à continuer cette visite en indépendants 🙏</p>
+      <div class="review-buttons" id="review-buttons">
+        <!-- rendered by JS based on ?type= parameter -->
+      </div>
+      <p class="review-or" id="review-or"></p>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         3. SPONSORED ACTIVITIES
+    ══════════════════════════════════════ -->
+    <div class="card card--cta" id="section-activities">
+      <p class="card-title">Envie d'explorer encore <span style="color:#ffe240">avec nous ?</span> 🎉</p>
+      <p class="card-subtitle">On propose aussi d'autres expériences dans Paris.</p>
+      <div class="activities-list" id="activities-list">
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         4. RECOMMENDATIONS (merged, full-width)
+    ══════════════════════════════════════ -->
+    <section class="rec-section">
+      <p class="rec-section-title">Nos recommandations à Paris 🗺️</p>
+      
+      <div class="star-legend">
+        <span>⭐</span>
+        <span>= notre coup de cœur !</span>
+      </div>
+
+      <div class="accordion" id="accordion">
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         7. FOOTER
+    ══════════════════════════════════════ -->
+    <footer class="rec-footer">
+      <p class="footer-nudge">
+        Ça vous a plu ? <a href="https://g.page/r/CbXKLOzFaHEXEAE/review" target="_blank" rel="noopener" style="text-decoration:underline;" onclick="trackCta({category:'review', platform:'google', label:'Footer Google review link'})">Un avis Google prend 2 minutes</a> ❤️
+      </p>
+      <a class="back-link" href="/fr/" aria-label="Retour au site">
+        <svg style="height:1rem;width:1rem;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+          <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="48" d="M184 112l144 144-144 144"/>
+        </svg>
+        Retour au site
+      </a>
+    </footer>
+
+  </div><!-- /.page -->
+
+  <script src="/assets/js/recommendation.js"></script>
+
+</body>
+</html>

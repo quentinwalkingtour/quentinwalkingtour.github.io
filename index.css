@@ -2160,6 +2160,17 @@ justify-content: baseline;
   .intro-text { font-size: 0.97rem; }
 }
 
+/* Leaves room for the fixed EN | FR pill (assets/css/lang.css): the first
+   lines of the intro wrap around it instead of sliding under it. */
+@media (max-width: 736px) {
+  .intro-text::before {
+    content: "";
+    float: right;
+    width: 5.5rem;
+    height: 1.6rem;
+  }
+}
+
 /* ═══════════════════════════════════════════════════════════════
    PARIS TIME MACHINE FORMATS (#paris-time-machine)
    Two cards side by side: free introduction + in-depth small group.
@@ -2522,6 +2533,15 @@ p.reassure {
 }
 
 .reviews-block .reviews-head h2 { margin: 0 0 1.8rem; }
+
+/* French page: "most reviews are in English" line under the title */
+.reviews-block .reviews-head h2:has(+ .reviews-note) { margin-bottom: 0.6rem !important; }
+.reviews-note {
+  margin: 0 0 1.6rem;
+  text-align: center;
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
 
 .reviews-block .platform-rates-row {
   flex-direction: row;
