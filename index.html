@@ -38,6 +38,11 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:site_name" content="Time Machine Tours" />
     <link rel="canonical" href="https://timemachinetours.fr/" />
+    <link rel="alternate" hreflang="en" href="https://timemachinetours.fr/" />
+    <link rel="alternate" hreflang="fr" href="https://timemachinetours.fr/fr/" />
+    <link rel="alternate" hreflang="x-default" href="https://timemachinetours.fr/" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale:alternate" content="fr_FR" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -163,6 +168,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./index.css" />
+    <link rel="stylesheet" href="./assets/css/lang.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css" />
     <link rel="apple-touch-icon" sizes="180x180" href="./assets/favicon/apple-touch-icon.png" />
     <!-- Google Search only uses favicons sized in multiples of 48px (or SVG) -->
@@ -282,91 +288,10 @@
       }
     </style>
 
-     <!-- Tour chooser toggle (sticky "Book a tour" button) -->
-     <script>
-      function toggleModal() {
-        const modal = document.getElementById("booking-section");
-        modal.hidden = !modal.hidden;
-      }
-      document.addEventListener("keydown", function (e) {
-        const modal = document.getElementById("booking-section");
-        if (e.key === "Escape" && modal && !modal.hidden) toggleModal();
-      });
-    </script>
-
-    <!-- CTA click tracking — pushes a generic 'cta_click' event to GTM's
-         dataLayer. Same event shape is reused on every page; see
-         analytics_plan.md for the full taxonomy. -->
-    <script>
-      // ── Small-group tour price, set in ONE place ──────────────────────
-      // Every element with data-price="full" shows "<s>€35</s> €28",
-      // data-price="now" shows "€28". When the promotion ends, set
-      // was: null (and now: 35), then also update the JSON-LD "price" above
-      // and the kids price (€18) in the "Good to know" list and the FAQ.
-      const PRICE_SMALL_GROUP = { now: 28, was: 35 };
-      document.addEventListener('DOMContentLoaded', function () {
-        const p = PRICE_SMALL_GROUP;
-        document.querySelectorAll('[data-price]').forEach(function (el) {
-          el.innerHTML = (el.dataset.price === 'full' && p.was ? '<s>€' + p.was + '</s> ' : '') + '€' + p.now;
-        });
-      });
-
-      function trackCta({ category, platform, label }) {
-        const params = new URLSearchParams(window.location.search);
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({
-          event:        'cta_click',
-          cta_category: category,
-          cta_platform: platform,
-          cta_label:    label,
-          guide:        params.get('guide') || 'unknown',
-          tour_type:    params.get('type') || 'n/a',
-          source:       sessionStorage.getItem('tour_source') || 'direct',
-          poster_id:    sessionStorage.getItem('poster_id') || 'none',
-        });
-      }
-
-      // Printed QR attribution — posters (h01), flyers (f01), business
-      // cards (c01); see generate_qr_codes.py.
-      // ?ref=f01&utm_* → remembered for the session, then forwarded to every
-      // JustGuide booking link so the booking itself can be attributed to
-      // the printed item once JustGuide reads those params.
-      (function () {
-        const SAFE = /^[a-z0-9_-]{1,30}$/i;
-        let ref = null, utm = {};
-        try {
-          const p = new URLSearchParams(window.location.search);
-          const r = p.get('ref');
-          if (r && SAFE.test(r)) {
-            sessionStorage.setItem('poster_id', r.toLowerCase());
-            ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
-              const v = p.get(k);
-              if (v && SAFE.test(v)) sessionStorage.setItem(k, v);
-            });
-            sessionStorage.setItem('tour_source', sessionStorage.getItem('utm_medium') || 'print');
-          }
-          ref = sessionStorage.getItem('poster_id');
-          ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
-            utm[k] = sessionStorage.getItem(k);
-          });
-        } catch (e) {}
-        if (!ref) return;
-        document.addEventListener('DOMContentLoaded', function () {
-          document.querySelectorAll('a[href*="justguide.app"], a[data-href*="justguide.app"]').forEach(function (a) {
-            ['href', 'data-href'].forEach(function (attr) {
-              const v = a.getAttribute(attr);
-              if (!v || v.indexOf('justguide.app') === -1) return;
-              const u = new URL(v);
-              u.searchParams.set('ref', ref);
-              u.searchParams.set('utm_source', utm.utm_source || 'print');
-              u.searchParams.set('utm_medium', utm.utm_medium || 'print');
-              u.searchParams.set('utm_campaign', utm.utm_campaign || ref);
-              a.setAttribute(attr, u.toString());
-            });
-          });
-        });
-      })();
-    </script>
+    <!-- Price of the small-group tour, click tracking, printed-QR attribution,
+         tour chooser: shared with fr/index.html, see assets/js/home.js -->
+    <script src="./assets/js/home.js"></script>
+    <script src="./assets/js/lang.js" defer></script>
   </head>
 
   <body class="is-loading">
@@ -401,6 +326,12 @@
         />
       </symbol>
     </svg>
+
+    <!-- Language switch (assets/css/lang.css, assets/js/lang.js) -->
+    <nav class="lang-switch" aria-label="Language">
+        <a href="/" hreflang="en" lang="en" aria-current="page">EN</a>
+        <a href="/fr/" hreflang="fr" lang="fr">FR</a>
+      </nav>
 
     <!-- ═══ 0. INTRO: who we are (original, kept) ═══ -->
     <section class="main intro-section">
@@ -745,7 +676,7 @@
             <li><span><b>The wall of Philippe Auguste.</b> The old city walls, and the catacombs under your feet.</span></li>
             <li><span><b>Hôtel de Sully.</b> A secret passage through a Renaissance courtyard (and a cat).</span></li>
             <li><span><b>Place des Vosges.</b> Our grand finale, the oldest planned square in Paris.</span></li>
-            <li><span><b>Victor Hugo's house.</b> Where he wrote <i>The Hunchback of Notre-Dame</i>.</span></li>
+            <li><span><b>Victor Hugo's house.</b> Where he lived for 16 years and started writing <i>Les Misérables</i>.</span></li>
           </ol>
         </div>
       </div>
@@ -935,8 +866,6 @@
       </a>
     </div>
 
-    <div class="blog-posts-list" id="blogPostsList" style="display:none;margin-top:1rem;"></div>
-    <button class="show-more-btn" id="showMoreBtn" style="display:none;">Show more</button>
 
   </div>
 </section>
@@ -1234,86 +1163,5 @@
       </button>
     </div>
 
-    <script>
-      // Get the current day as a string (e.g., 'Wed', 'Thu')
-      const currentDay = new Date().toLocaleString("en-US", {
-        weekday: "short",
-      });
-
-      // Select all rows
-      const rows = document.querySelectorAll(`.day-${currentDay}`);
-
-      // Loop through rows to find the matching day and add the class
-      rows.forEach((row) => {
-        row.classList.add("bold-day");
-      });
-
-      function copyToClipboard(text) {
-        navigator.clipboard
-          .writeText(text)
-          .then(() => {
-            alert(`Copied to clipboard: ${text}`);
-          })
-          .catch((err) => {
-            console.error("Could not copy text: ", err);
-          });
-      }
-
-      // On phone, reveal the sticky button only once the hero button
-      // has scrolled out of view, so it reads as the same button going sticky.
-      (function () {
-        const heroCta = document.getElementById('hero-cta');
-        const stickyCta = document.querySelector('.sticky-cta');
-        if (!heroCta || !stickyCta || !('IntersectionObserver' in window)) return;
-        const io = new IntersectionObserver(function (entries) {
-          stickyCta.classList.toggle('is-visible', !entries[0].isIntersecting);
-        }, { threshold: 0 });
-        io.observe(heroCta);
-      })();
-
-      document.addEventListener('DOMContentLoaded', function() {
-
-    // This array will be replaced by your blog generator to include all posts
-    const blogPosts = [];
-    
-    const blogPostsList = document.getElementById('blogPostsList');
-    const showMoreBtn = document.getElementById('showMoreBtn');
-    
-    // Initial display count
-    const initialPostsToShow = 8;
-    let displayedPosts = 0;
-    
-    // Function to show posts
-    function showPosts(count) {
-      for (let i = displayedPosts; i < Math.min(displayedPosts + count, blogPosts.length); i++) {
-        const post = blogPosts[i];
-        const postElement = document.createElement('a');
-        postElement.className = 'blog-post-link';
-        postElement.href = post.url;
-        postElement.textContent = post.title;
-        blogPostsList.appendChild(postElement);
-      }
-      
-      displayedPosts = Math.min(displayedPosts + count, blogPosts.length);
-      
-      // Hide the button if all posts are displayed
-      if (displayedPosts >= blogPosts.length) {
-        showMoreBtn.style.display = 'none';
-      }
-    }
-    
-    // Show dynamic posts list + button only if there is content
-    if (blogPosts.length > 0) {
-      document.getElementById('blogPostsList').style.display = '';
-      document.getElementById('showMoreBtn').style.display = '';
-    }
-    showPosts(initialPostsToShow);
-    
-    // Add event listener to the "Show more" button
-    showMoreBtn.addEventListener('click', function() {
-      showPosts(4); // Show 4 more posts on each click
-    });
-  });
-    </script>
   </body>
 </html>

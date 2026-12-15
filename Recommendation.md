@@ -6,7 +6,7 @@
 ## Got Extra Time? Check Out a Museum
 - The 14 “Museums of the City of Paris” are free – check the list online!
 - Art – Petit Palais (free!) / Orsay Museum (the Impressionist museum, great Louvre alternative) / Musée de l'Orangerie
-- Centre Pompidou / Fondation Louis Vuitton – great modern art museums.
+- Fondation Louis Vuitton – great modern art museum.
 - Musée de la Préfecture de Police (Police Museum) / Musée des Égouts (Sewer Museum) / Musée du Fromage (Cheese Museum 😋)
 
 ## Food experience

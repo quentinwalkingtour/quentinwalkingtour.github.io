@@ -82,5 +82,33 @@
     "label": "",
     "destination": "/#free-tour",
     "active": true
+  },
+  {
+    "id": "r01",
+    "type": "reco",
+    "label": "FR · free tour · Quentin",
+    "destination": "/fr/recommandations.html?type=freetour&guide=quentin&src=qrcode",
+    "active": true
+  },
+  {
+    "id": "r02",
+    "type": "reco",
+    "label": "FR · petit groupe · Quentin",
+    "destination": "/fr/recommandations.html?type=prepaid&guide=quentin&src=qrcode",
+    "active": true
+  },
+  {
+    "id": "r03",
+    "type": "reco",
+    "label": "FR · free tour · sans guide",
+    "destination": "/fr/recommandations.html?type=freetour&src=qrcode",
+    "active": true
+  },
+  {
+    "id": "r04",
+    "type": "reco",
+    "label": "FR · petit groupe · sans guide",
+    "destination": "/fr/recommandations.html?type=prepaid&src=qrcode",
+    "active": true
   }
 ]

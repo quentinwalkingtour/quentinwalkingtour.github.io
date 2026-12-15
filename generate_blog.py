@@ -363,6 +363,8 @@ STATIC_PAGES = [
     '/book/paris-time-machine',
     '/links',
     '/recommendation.html',
+    '/fr/',
+    '/fr/recommandations.html',
 ]
 
 def generate_sitemap(posts: list[dict]) -> None:

@@ -11,7 +11,9 @@
       "category":      "restaurants",
       "name":          "Bouillon Chartier",
       "neighborhood":  "Grands Boulevards (9th)",
+      "neighborhood_fr": "Grands Boulevards (9e)",
       "description":   "Iconic 19th century  workers' canteen! French classics at unbeatable prices. Always packed, come early!<br><b>Bouillon République</b> is maybe a bit less crowded :)",
+      "description_fr": "Une cantine ouvrière du XIXe siècle devenue incontournable. Des classiques français à petits prix. Toujours plein, venez tôt !<br>Le <b>Bouillon République</b> est souvent un peu moins pris :)",
       "googleMapsUrl": "https://maps.google.com/?q=Bouillon+Chartier+Paris",
       "blogUrl":       null,
       "active":        true
@@ -20,7 +22,9 @@
       "category":      "restaurants",
       "name":          "🌱 L'As du Fallafel",
       "neighborhood":  "Le Marais (4th)",
+      "neighborhood_fr": "Le Marais (4e)",
       "description":   "The most famous falafel in Paris, on Rue des Rosiers. Eat standing outside or in the small parc behind.",
+      "description_fr": "Le falafel le plus célèbre de Paris, rue des Rosiers. À manger debout dans la rue ou dans le petit parc juste derrière.",
       "googleMapsUrl": "https://maps.google.com/?q=L+As+du+Fallafel+Paris",
       "blogUrl":       null,
       "active":        true
@@ -29,7 +33,9 @@
       "category":      "restaurants",
       "name":          "Marché des Enfants Rouges",
       "neighborhood":  "Le Marais (3rd)",
+      "neighborhood_fr": "Le Marais (3e)",
       "description":   "Paris's oldest covered market, now a food court. Japanese, Moroccan, French... all excellent.",
+      "description_fr": "Le plus vieux marché couvert de Paris. Aujourd'hui on y vient surtout pour manger : japonais, marocain, français… tout est très bon.",
       "googleMapsUrl": "https://maps.google.com/?q=March%C3%A9+des+Enfants+Rouges+Paris",
       "blogUrl":       null,
       "active":        true
@@ -39,6 +45,7 @@
       "name":          "🌱 Le Potager de Charlotte",
       "neighborhood":  null,
       "description":   "Vegetarian gastronomy. Elaborate and affordable food, great for lunch.",
+      "description_fr": "Gastronomie végétarienne. Une cuisine travaillée et abordable, parfait pour le déjeuner.",
       "googleMapsUrl": "https://www.google.com/maps?cid=4464339965641157690",
       "blogUrl":       null,
       "active":        true
@@ -47,7 +54,9 @@
       "category":      "restaurants",
       "name":          "Dong Huong",
       "neighborhood":  "Belleville (20th)",
+      "neighborhood_fr": "Belleville (20e)",
       "description":   "Favourite Vietnamese restaurant in Paris. Many other around the area, not fancy but great food.",
+      "description_fr": "Notre resto vietnamien préféré à Paris. Il y en a plein d'autres dans le coin, pas chics mais vraiment bons.",
       "googleMapsUrl": "https://maps.google.com/?q=Dong+Huong+Paris+Belleville",
       "blogUrl":       null,
       "active":        true
@@ -56,7 +65,9 @@
       "category":      "restaurants",
       "name":          "Rue d'Aligre",
       "neighborhood":  "Aligre (12th)",
+      "neighborhood_fr": "Aligre (12e)",
       "description":   "Lively local street market with many great food spots, including Le Charolais, Do et Riz, and La Ruche à Miel.",
+      "description_fr": "Un marché de quartier très vivant, avec plein de bonnes adresses autour, dont Le Charolais, Do et Riz et La Ruche à Miel.",
       "googleMapsUrl": "https://maps.app.goo.gl/ezRD2AHnJG5epAGT8",
       "blogUrl":       null,
       "active":        true
@@ -66,6 +77,7 @@
       "name":          "🌱 Pistil",
       "neighborhood":  null,
       "description":   "Entrée, plat, dessert menu at €19. Classic vegan and vegetarian food.",
+      "description_fr": "Menu entrée, plat, dessert à 19 €. Cuisine végétarienne et vegan classique.",
       "googleMapsUrl": "https://www.google.com/maps?cid=14277541821054975174",
       "blogUrl":       null,
       "active":        true
@@ -75,7 +87,9 @@
       "category":      "restaurants",
       "name":          "Restaurant Virtus",
       "neighborhood":  "12th",
+      "neighborhood_fr": "12e",
       "description":   "Creative gastronomic restaurant with tasting menus and a very good wine selection. Trendy and refined, but a bit more expensive.",
+      "description_fr": "Restaurant gastronomique créatif, avec menus dégustation et une très belle carte des vins. Branché et raffiné, mais un peu plus cher.",
       "googleMapsUrl": "https://maps.app.goo.gl/wK1K5eu2WHBW9ttL7",
       "blogUrl":       null,
       "active":        true
@@ -84,7 +98,9 @@
       "category":      "restaurants",
       "name":          "Soé",
       "neighborhood":  "Le Marais (4th)",
+      "neighborhood_fr": "Le Marais (4e)",
       "description":   "French and Japanese fusion restaurant around €50. Creative, balanced, and very pleasant.",
+      "description_fr": "Cuisine fusion franco-japonaise, autour de 50 €. Créatif, équilibré et très agréable.",
       "googleMapsUrl": "https://maps.app.goo.gl/B8pvb2rz5zZfqxCs9",
       "blogUrl":       null,
       "active":        true
@@ -93,7 +109,9 @@
       "category":      "restaurants",
       "name":          "Le Procope",
       "neighborhood":  "Saint Germain (6th)",
+      "neighborhood_fr": "Saint-Germain (6e)",
       "description":   "The oldest café in Paris. Classic French food in a beautiful historic setting.",
+      "description_fr": "Le plus vieux café de Paris. Cuisine française classique dans un beau décor historique.",
       "googleMapsUrl": "https://maps.app.goo.gl/jLPcrkFE46YUqPUe6",
       "blogUrl":       null,
       "active":        true
@@ -102,8 +120,11 @@
     {
       "category":      "bars",
       "name":          "Oberkampf area",
+      "name_fr":       "Quartier Oberkampf",
       "neighborhood":  "Oberkampf (11th)",
+      "neighborhood_fr": "Oberkampf (11e)",
       "description":   "The best neighbourhood to party like a Parisian. Dozens of bars within 5 minutes walk of each other.",
+      "description_fr": "Le meilleur quartier pour faire la fête comme un Parisien. Des dizaines de bars à 5 minutes à pied les uns des autres.",
       "googleMapsUrl": "https://maps.google.com/?q=Rue+Oberkampf+Paris",
       "blogUrl":       null,
       "active":        true
@@ -113,7 +134,9 @@
       "category":      "bars",
       "name":          "Canal Saint-Martin",
       "neighborhood":  "Canal Saint-Martin (10th)",
+      "neighborhood_fr": "Canal Saint-Martin (10e)",
       "description":   "Not one bar but an entire area. Grab a drink from any off-licence and sit by the canal in summer time.",
+      "description_fr": "Pas un bar mais tout un quartier. En été, prenez à boire à l'épicerie du coin et posez-vous au bord du canal.",
       "googleMapsUrl": "https://maps.google.com/?q=Canal+Saint-Martin+Paris",
       "blogUrl":       null,
       "active":        true
@@ -122,7 +145,9 @@
       "category":      "bars",
       "name":          "Caveau de la Huchette",
       "neighborhood":  "Quartier Latin (5th)",
+      "neighborhood_fr": "Quartier latin (5e)",
       "description":   "The most famous and touristic jazz bar in Paris, in a 13th-century cave. <b>Go early early early to get a spot.</b> Lively place if you succeed to get in!",
+      "description_fr": "Le bar de jazz le plus célèbre (et le plus touristique) de Paris, dans une cave du XIIIe siècle. <b>Venez tôt, très tôt, très très tôt pour avoir une place.</b> Super ambiance si vous arrivez à entrer !",
       "googleMapsUrl": "https://maps.google.com/?q=Caveau+de+la+Huchette+Paris",
       "blogUrl":       null,
       "active":        true
@@ -130,8 +155,11 @@
     {
       "category":      "bars",
       "name":          "Le Baiser Salé / Sunset-sunside / Duc des lombards",
+      "name_fr":       "Le Baiser Salé / Sunset-Sunside / Duc des Lombards",
       "neighborhood":  "Châtelet (1st)",
+      "neighborhood_fr": "Châtelet (1er)",
       "description":   "Jazz clubs in Châtelet with live music almost every night. Less crowded than Caveau de la Huchette.",
+      "description_fr": "Des clubs de jazz à Châtelet, avec des concerts presque tous les soirs. Moins de monde qu'au Caveau de la Huchette.",
       "googleMapsUrl": "https://maps.google.com/?q=Le+Baiser+Sal%C3%A9+Paris",
       "blogUrl":       null,
       "active":        true
@@ -140,7 +168,9 @@
       "category":      "bars",
       "name":          "Le Repaire Charonne RPR",
       "neighborhood":  "Charonne (11th)",
+      "neighborhood_fr": "Charonne (11e)",
       "description":   "Small bar with many foreigners. Karaoke on Sunday and Wednesday. Ask for <i>Prince</i> :)",
+      "description_fr": "Petit bar avec beaucoup d'étrangers. Karaoké le dimanche et le mercredi. Demandez <i>Prince</i> :)",
       "googleMapsUrl": "https://maps.app.goo.gl/aXvce8E3CXRUTdbq7",
       "blogUrl":       null,
       "active":        true
@@ -150,8 +180,11 @@
     {
       "category":      "cafes",
       "name":          "Grand Mosque of Paris",
+      "name_fr":       "Grande Mosquée de Paris",
       "neighborhood":  "Quartier Latin (5th)",
+      "neighborhood_fr": "Quartier latin (5e)",
       "description":   "Mint tea, pastries, and tiled courtyards in a 1920s mosque. One of the most surprising spots in Paris.",
+      "description_fr": "Thé à la menthe, pâtisseries et cours en mosaïque dans une mosquée des années 1920. Un des endroits les plus surprenants de Paris.",
       "googleMapsUrl": "https://maps.google.com/?q=Grande+Mosqu%C3%A9e+de+Paris+caf%C3%A9",
       "blogUrl":       null,
       "active":        true
@@ -160,7 +193,9 @@
       "category":      "cafes",
       "name":          "Café de Flore",
       "neighborhood":  "Saint-Germain-des-Prés (6th)",
+      "neighborhood_fr": "Saint-Germain-des-Prés (6e)",
       "description":   "Sartre, Beauvoir, and half of 20th-century French philosophy were regulars here. Overpriced but a genuine institution.",
+      "description_fr": "Sartre, Beauvoir et la moitié de la philosophie française du XXe siècle y avaient leurs habitudes. Hors de prix, mais une vraie institution.",
       "googleMapsUrl": "https://maps.google.com/?q=Caf%C3%A9+de+Flore+Paris",
       "blogUrl":       null,
       "active":        true
@@ -169,7 +204,9 @@
       "category":      "cafes",
       "name":          "Café de la Paix",
       "neighborhood":  "Opéra (9th)",
+      "neighborhood_fr": "Opéra (9e)",
       "description":   "Grand Haussmann-era café on the Opera square.",
+      "description_fr": "Grand café d'époque haussmannienne, place de l'Opéra.",
       "googleMapsUrl": "https://maps.google.com/?q=Caf%C3%A9+de+la+Paix+Paris",
       "blogUrl":       null,
       "active":        true
@@ -179,6 +216,7 @@
       "name":          "🌱 Muniyandi Vilas",
       "neighborhood":  null,
       "description":   "Indian street food. Cheap and fully vegetarian.",
+      "description_fr": "Street food indienne. Pas cher et 100 % végétarien.",
       "googleMapsUrl": "https://www.google.com/maps?cid=13672752190835036604",
       "blogUrl":       null,
       "active":        true
@@ -188,6 +226,7 @@
       "name":          "🌱 Les Délices de Tunisie",
       "neighborhood":  null,
       "description":   "Tunisian food with great vegetarian options.",
+      "description_fr": "Cuisine tunisienne, avec de très bonnes options végétariennes.",
       "googleMapsUrl": "https://www.google.com/maps?cid=18296406216469243485",
       "blogUrl":       null,
       "active":        true
@@ -198,7 +237,9 @@
       "category":      "souvenirs",
       "name":          "Rendez Vous Chocolat",
       "neighborhood":  "Nation (11th)",
+      "neighborhood_fr": "Nation (11e)",
       "description":   "Very good chocolate shop. Everything is made on the spot :)",
+      "description_fr": "Une très bonne chocolaterie. Tout est fait sur place :)",
       "googleMapsUrl": "https://maps.app.goo.gl/Msg4QWJq3gGWN4FW6",
       "blogUrl":       null,
       "active":        true
@@ -206,8 +247,11 @@
     {
       "category":      "souvenirs",
       "name":          "Pharmacie Monge Notre Dame",
+      "name_fr":       "Pharmacie Monge Notre-Dame",
       "neighborhood":  "Notre Dame (5th)",
+      "neighborhood_fr": "Notre-Dame (5e)",
       "description":   "Famous pharmacy with many products and good prices. French pharamacy are great, any would do the job!",
+      "description_fr": "La pharmacie préférée des touristes : grand choix et petits prix. Pratique pour rapporter des cosmétiques français.",
       "googleMapsUrl": "https://maps.app.goo.gl/pQEvKHcuycWFvjwL7",
       "blogUrl":       null,
       "active":        true

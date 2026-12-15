@@ -9,6 +9,8 @@ echo.
 echo   Homepage        : http://localhost:8000/
 echo   Post-tour page  : http://localhost:8000/recommendation.html?type=freetour^&guide=quentin
 echo   Book page       : http://localhost:8000/book/book-a-tour.html
+echo   Accueil FR      : http://localhost:8000/fr/
+echo   Reco FR         : http://localhost:8000/fr/recommandations.html?type=freetour^&guide=quentin
 echo.
 echo   Close this window to stop the preview server.
 echo.
